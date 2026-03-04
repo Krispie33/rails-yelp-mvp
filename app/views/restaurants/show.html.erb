@@ -1,0 +1,27 @@
+<%# app/views/restaurants/show.html.erb %>
+
+<div class="container mt-4">
+  <h1><%= @restaurant.name %></h1>
+  <p class="text-muted"><%= @restaurant.category.capitalize %> • <%= @restaurant.address %></p>
+
+  <hr>
+
+  <h3>Reviews</h3>
+  <ul class="list-group mb-4">
+    <% @restaurant.reviews.each do |review| %>
+      <% if review.persisted? %>
+        <li class="list-group-item">
+          <strong><%= review.rating %> ★</strong> - <%= review.content %>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+
+  <div class="card p-3 shadow-sm">
+    <h4>Leave a review</h4>
+    <%# Hier roepen we de partial aan %>
+    <%= render "reviews/form", restaurant: @restaurant, review: @review %>
+  </div>
+
+  <%= link_to "Back to restaurants", restaurants_path, class: "btn btn-link mt-3" %>
+</div>

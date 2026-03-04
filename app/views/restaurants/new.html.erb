@@ -1,0 +1,15 @@
+<div class="container mt-3">
+  <h1>Add a New Restaurant</h1>
+
+  <%= simple_form_for(@restaurant) do |f| %>
+    <%= f.input :name, placeholder: "e.g. Epicure" %>
+    <%= f.input :address, placeholder: "e.g. 75008 Paris" %>
+    <%= f.input :phone_number %>
+    <%# Using the fixed list from your instructions %>
+    <%= f.input :category, collection: ["chinese", "italian", "japanese", "french", "belgian"] %>
+
+    <%= f.submit "Create Restaurant", class: "btn btn-success" %>
+  <% end %>
+
+  <%= link_to "Cancel", restaurants_path, class: "text-danger mt-3 d-block" %>
+</div>
